@@ -18,6 +18,8 @@
   "contextCapabilities": {
     "preferred": [
       "content.search",
+      "code.structure",
+      "code.search",
       "output.materialize"
     ],
     "fallback": "bounded-local",

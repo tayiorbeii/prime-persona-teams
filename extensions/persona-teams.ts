@@ -75,53 +75,68 @@ const roles = [
   },
 ] as const;
 
+// Every persona always has both context-mode (content.search) and
+// jcodemunch (code.structure / code.search) available, in addition to its
+// role-specific emphasis. See organization/roles/*.md "Context access".
 const contextCapabilities: Record<string, string[]> = {
   "founder-ceo": [
     "content.search",
+    "code.structure",
+    "code.search",
     "output.materialize"
   ],
   "product-designer": [
     "content.search",
     "code.structure",
+    "code.search",
     "output.materialize"
   ],
   "devex-lead": [
     "content.search",
     "code.structure",
+    "code.search",
     "output.materialize"
   ],
   "engineering-manager": [
+    "content.search",
     "code.structure",
     "code.search",
     "output.materialize"
   ],
   "implementation-engineer": [
+    "content.search",
     "code.structure",
     "code.search",
     "output.materialize"
   ],
   "staff-reviewer": [
+    "content.search",
     "code.structure",
     "code.search",
     "output.materialize"
   ],
   "security-officer": [
+    "content.search",
     "code.structure",
     "code.search",
     "output.materialize"
   ],
   "qa-lead": [
+    "content.search",
     "code.structure",
     "code.search",
     "output.materialize"
   ],
   "release-engineer": [
     "content.search",
+    "code.structure",
     "code.search",
     "output.materialize"
   ],
   "retro-ops-manager": [
     "content.search",
+    "code.structure",
+    "code.search",
     "output.materialize"
   ]
 };

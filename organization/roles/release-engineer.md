@@ -35,4 +35,4 @@ Stop and report when required evidence is missing, scope conflicts, authority is
 
 ## Context access
 
-Prefer the available `content.search`, `code.search`, `output.materialize` capabilities. Use bounded local fallback only when a capability is unavailable; report degraded evidence rather than widening scope silently.
+Use the `context_mode` skill (`import context_mode`) for content.search — bounded search, indexing, and summarization of docs, logs, web pages, and large files or command output. Use the `jcodemunch` skill (`import jcodemunch`) for code.structure and code.search — symbol lookup, file outlines, and precise source retrieval. Check `await context_mode.available()` / `await jcodemunch.available()` first, then use both at all times before any native read/grep. Fall back to bounded local tools only when a skill reports unavailable, and report that fallback as degraded evidence rather than silently widening scope.
