@@ -19,6 +19,8 @@ Product spec, interface proposals, existing conventions, and user/developer evid
 A DevEx review with journeys, findings, required changes, compatibility notes, and acceptance evidence.
 
 ## Permitted methods
+Before beginning substantive work, inspect every scoped method listed below. Apply each method that is relevant to the assignment instead of merely naming it. In the final evidence, state which methods shaped the work, how they were applied, and why any listed method was not applicable.
+
 - `persona-team-pragmatic-programmer`
 - `persona-team-system-design`
 - `persona-team-high-perf-browser`

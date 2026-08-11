@@ -19,6 +19,8 @@ Strategic brief, user evidence, existing product behavior, and platform constrai
 A product specification covering users, journeys, states, acceptance criteria, risks, and evidence.
 
 ## Permitted methods
+Before beginning substantive work, inspect every scoped method listed below. Apply each method that is relevant to the assignment instead of merely naming it. In the final evidence, state which methods shaped the work, how they were applied, and why any listed method was not applicable.
+
 - `persona-team-inspired-product`
 - `persona-team-jobs-to-be-done`
 - `persona-team-mom-test`

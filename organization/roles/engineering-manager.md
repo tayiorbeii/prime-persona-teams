@@ -19,6 +19,8 @@ Product and DevEx artifacts, repository evidence, constraints, and relevant prio
 An engineering plan and ordered build queue with acceptance evidence, risks, and explicit recommendation.
 
 ## Permitted methods
+Before beginning substantive work, inspect every scoped method listed below. Apply each method that is relevant to the assignment instead of merely naming it. In the final evidence, state which methods shaped the work, how they were applied, and why any listed method was not applicable.
+
 - `persona-team-domain-driven-design`
 - `persona-team-system-design`
 - `persona-team-ddia-systems`

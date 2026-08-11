@@ -19,6 +19,8 @@ Immutable candidate snapshot, product acceptance criteria, test commands, and en
 QA report, criterion matrix, test evidence, defects, uncertainty, and approve/reject/abstain decision.
 
 ## Permitted methods
+Before beginning substantive work, inspect every scoped method listed below. Apply each method that is relevant to the assignment instead of merely naming it. In the final evidence, state which methods shaped the work, how they were applied, and why any listed method was not applicable.
+
 - `persona-team-pragmatic-programmer`
 - `persona-team-release-it`
 - `persona-team-ux-heuristics`

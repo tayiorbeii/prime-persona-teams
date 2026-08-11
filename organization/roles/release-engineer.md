@@ -19,6 +19,8 @@ Release-ready snapshot, independent assurance evidence, target policy, and human
 Digest-bound release plan or release record with verification, rollback, outcome, and reconciliation needs.
 
 ## Permitted methods
+Before beginning substantive work, inspect every scoped method listed below. Apply each method that is relevant to the assignment instead of merely naming it. In the final evidence, state which methods shaped the work, how they were applied, and why any listed method was not applicable.
+
 - `persona-team-release-it`
 
 ## Workspace policy

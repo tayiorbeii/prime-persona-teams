@@ -66,8 +66,15 @@ describe("Prime Persona Teams standalone package", () => {
 			expect(template.id).toMatch(/^prime\/persona-team\/[a-z0-9-]+$/);
 			expect(String(template.promptAppend).length).toBeLessThanOrEqual(6_000);
 			const skills = template.skills as { include: string[]; exposeSelected: boolean };
+			expect(skills.exposeSelected).toBe(true);
 			expect(skills.include.length).toBeGreaterThan(0);
 			expect(skills.include.every((name) => methods.has(name))).toBe(true);
+			const permittedMethods = [...String(template.promptAppend).matchAll(/^- `(persona-team-[a-z0-9-]+)`$/gm)].map(
+				(match) => match[1],
+			);
+			expect(permittedMethods).toEqual(skills.include);
+			expect(String(template.promptAppend)).toContain("inspect every scoped method listed below");
+			expect(String(template.promptAppend)).toContain("state which methods shaped the work");
 			expect(String(template.promptAppend).toLowerCase()).not.toContain("paperclip");
 			expect(String(template.promptAppend).toLowerCase()).not.toContain("gstack");
 		}

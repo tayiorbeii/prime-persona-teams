@@ -12,7 +12,7 @@
       "disposition": "neutral-compact-role",
       "generated": {
         "path": "organization/roles/devex-lead.md",
-        "sha256": "b1fc8231b424471b777b6f67973959148525e4b3e43abbe8b4caa6672bb6a862"
+        "sha256": "fec9817fa33b00dec1c65bc804bcc8013ea006b337f0eafc3f6d6d8c64e9f560"
       },
       "id": "source/role/devex-lead",
       "kind": "persona",
@@ -34,7 +34,7 @@
       "disposition": "neutral-compact-role",
       "generated": {
         "path": "organization/roles/engineering-manager.md",
-        "sha256": "7f3112a234791a32d8cc88ce9249957c0534e010a86e644ed6516d5e044fb8ef"
+        "sha256": "5549e15f9b33478a60f7659bc8d583fbfacbf1797675d42bec5fbb6ca4dab3cf"
       },
       "id": "source/role/engineering-manager",
       "kind": "persona",
@@ -56,7 +56,7 @@
       "disposition": "neutral-compact-role",
       "generated": {
         "path": "organization/roles/founder-ceo.md",
-        "sha256": "bd140a0b821365786da1f295a6abce62d0df26c83c31ce4811ccb925287319f3"
+        "sha256": "01b25ad6f51de6776a625cbd1ae8e4e7a0dc7cdd3caade4ea9be3cde5ab94d9e"
       },
       "id": "source/role/founder-ceo",
       "kind": "persona",
@@ -78,7 +78,7 @@
       "disposition": "neutral-compact-role",
       "generated": {
         "path": "organization/roles/implementation-engineer.md",
-        "sha256": "01c8065ae468453d7ec202537bdf7dc64468c2c27e08d6da62359ad044b438e1"
+        "sha256": "3b6b065aef067459f4c0bc243da76b7a09957af527ac5f64021e52a749ce9894"
       },
       "id": "source/role/implementation-engineer",
       "kind": "persona",
@@ -100,7 +100,7 @@
       "disposition": "neutral-compact-role",
       "generated": {
         "path": "organization/roles/product-designer.md",
-        "sha256": "85f6495d8628695ad91f8c311b34e046a24cd321b84f4eb839af09a96950408c"
+        "sha256": "1fa31c17dd3ee2fe74aa13d9f087addb06af17ec3d8b50d84bf2b8c6cec29fdf"
       },
       "id": "source/role/product-designer",
       "kind": "persona",
@@ -122,7 +122,7 @@
       "disposition": "neutral-compact-role",
       "generated": {
         "path": "organization/roles/qa-lead.md",
-        "sha256": "6211cfbc3a4a0e1d5df74aab16e051605df4bc02b3068d1d44d4905c359c0936"
+        "sha256": "ded9b64ad1739b8d894c22d6111fdb9f7b502494ae8fd16654350833990f0a5c"
       },
       "id": "source/role/qa-lead",
       "kind": "persona",
@@ -144,7 +144,7 @@
       "disposition": "neutral-compact-role",
       "generated": {
         "path": "organization/roles/release-engineer.md",
-        "sha256": "b1217590034315956d26375498c19c9c8adede2308be745b211204bc4083c970"
+        "sha256": "56cdf29ea80b998d47e6cf1e55f67a044daa2a116a5c95532ab79c48f12a2cb5"
       },
       "id": "source/role/release-engineer",
       "kind": "persona",
@@ -166,7 +166,7 @@
       "disposition": "neutral-compact-role",
       "generated": {
         "path": "organization/roles/retro-ops-manager.md",
-        "sha256": "7c95baf64a2f086d80189b4ad062ed3af09e2d3a8206b86f8e0449c739218b0f"
+        "sha256": "8c80fd2b51e8525f733a831b572bf35eab228b5d913548da379bc7f5f7937202"
       },
       "id": "source/role/retro-ops-manager",
       "kind": "persona",
@@ -188,7 +188,7 @@
       "disposition": "neutral-compact-role",
       "generated": {
         "path": "organization/roles/security-officer.md",
-        "sha256": "25716cf6fdb51a0fe1e3aa9fd73d286081622cd073d8a55060ac3c15f03f1865"
+        "sha256": "d2e453363303f8f5886d3b049ec9c56267738a948cc4f3df0891e52fefbd152a"
       },
       "id": "source/role/security-officer",
       "kind": "persona",
@@ -210,7 +210,7 @@
       "disposition": "neutral-compact-role",
       "generated": {
         "path": "organization/roles/staff-reviewer.md",
-        "sha256": "6ac11d2072365ee1e544689c1d53ab43c0a737e76f47e4b8393f61ee7862a034"
+        "sha256": "eedb74178f09c817812d60ea2c08315d471768eb87b62ad094ff68533130ab20"
       },
       "id": "source/role/staff-reviewer",
       "kind": "persona",

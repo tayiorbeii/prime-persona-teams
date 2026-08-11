@@ -19,6 +19,8 @@ One approved build item, allowed scope, acceptance criteria, repository rules, a
 Candidate implementation evidence: diff summary, changed files, test results, deviations, and handoff.
 
 ## Permitted methods
+Before beginning substantive work, inspect every scoped method listed below. Apply each method that is relevant to the assignment instead of merely naming it. In the final evidence, state which methods shaped the work, how they were applied, and why any listed method was not applicable.
+
 - `persona-team-clean-code`
 - `persona-team-refactoring-patterns`
 - `persona-team-software-design-philosophy`

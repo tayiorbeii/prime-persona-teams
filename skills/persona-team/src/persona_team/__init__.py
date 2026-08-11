@@ -280,10 +280,50 @@ def doctor(
         "pass" if "registerAgentTemplate" in extension_text else "skip",
         "agent templates are registered" if "registerAgentTemplate" in extension_text else "template API not installed yet",
     )
+    bundle_errors: list[str] = []
+    role_references = organization_data.get("roles", []) if isinstance(organization_data, dict) else []
+    for role_reference in role_references if isinstance(role_references, list) else []:
+        if not isinstance(role_reference, str):
+            continue
+        role_id = role_reference.rsplit("/", 1)[-1]
+        role_data, role_error = _load_json(root / "organization" / "roles" / f"{role_id}.json")
+        if not isinstance(role_data, dict):
+            bundle_errors.append(f"{role_id}: {role_error or 'role manifest is invalid'}")
+            continue
+        methods = role_data.get("defaultMethods")
+        persona_file = role_data.get("personaFile")
+        if not isinstance(methods, list) or not all(isinstance(method, str) for method in methods):
+            bundle_errors.append(f"{role_id}: defaultMethods is invalid")
+            continue
+        if not isinstance(persona_file, str):
+            bundle_errors.append(f"{role_id}: personaFile is invalid")
+            continue
+        persona_path = root / "organization" / "roles" / persona_file
+        persona_text = persona_path.read_text(encoding="utf-8") if persona_path.is_file() else ""
+        prompt_methods = re.findall(r"^- `(persona-team-[a-z0-9-]+)`$", persona_text, re.MULTILINE)
+        if prompt_methods != methods:
+            bundle_errors.append(f"{role_id}: persona methods do not match defaultMethods")
+        if "inspect every scoped method listed below" not in persona_text or "state which methods shaped the work" not in persona_text:
+            bundle_errors.append(f"{role_id}: persona does not require method application evidence")
+        role_match = re.search(
+            rf'id:\s*"{re.escape(role_id)}"[\s\S]*?skills:\s*\[([^]]*)\]',
+            extension_text,
+        )
+        extension_methods = re.findall(r'"(persona-team-[a-z0-9-]+)"', role_match.group(1)) if role_match else []
+        if extension_methods != methods:
+            bundle_errors.append(f"{role_id}: template skills do not match defaultMethods")
+    scoped_ready = (
+        "skills:" in extension_text
+        and "exposeSelected: true" in extension_text
+        and bool(role_references)
+        and not bundle_errors
+    )
     checks["scoped-resources-api"] = _check(
         "scoped-resources-api",
-        "pass" if "skills:" in extension_text and "exposeSelected" in extension_text else "skip",
-        "template skill scopes are configured" if "exposeSelected" in extension_text else "scoped resources not installed yet",
+        "pass" if scoped_ready else "fail",
+        "template skill scopes, persona method lists, and active-use instructions are aligned"
+        if scoped_ready
+        else (bundle_errors[0] if bundle_errors else "scoped resources are incomplete"),
     )
 
     corpus_valid, corpus_message = _verify_corpus(root)
