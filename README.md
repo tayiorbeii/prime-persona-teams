@@ -79,6 +79,32 @@ Generation is deterministic and transactional. `library/generated/classification
 
 The imported upstream checkout referenced supporting Markdown files that were not present in that checkout. The standalone adaptation removes those dangling links rather than fabricating or claiming to inline missing content. Classification records therefore mark active methods as `adapted-standalone` with `UNAVAILABLE_SOURCE_REFERENCES_REMOVED`; the unchanged source mirror remains available for provenance review.
 
+## Deterministic method enforcement
+
+All ten persona templates require the versioned
+`prime.skill-enforcement/v1` host capability. Package loading fails closed when
+the host does not advertise `agentTemplateSkillEnforcementV1`; personas are
+never silently registered without enforcement. Ordinary non-persona v1
+templates remain unenforced unless they opt into this field.
+
+Inside each persona child, every selected method must be loaded through
+`await skill_usage.activate(...)` and receive exactly one final `applied` or
+`not_applicable` disposition. Direct file reads and child prose do not count.
+The host persists a hash-bound ledger, permits at most two corrective turns,
+and exposes a `prime.skill-enforcement-result/v1` attestation through
+`await rlm.list_subagents()`:
+
+```python
+children = await rlm.list_subagents()
+result = next(child for child in children if child.name == "engineering-planner")
+assert result.status == "completed"
+assert result.skill_enforcement_result["status"] == "passed"
+```
+
+Parent workflows must verify this host attestation before accepting role
+output. `agent_message` reports remain candidate evidence only. Inspection
+surfaces activated, applied, not-applicable, and missing method counts.
+
 ## Authority boundaries
 
 Role children produce candidate artifacts and their own narrowly scoped decisions. Host code or an operator must validate accepted artifacts and lifecycle transitions. Staff review, security, and QA are independent. Release execution requires explicit human approval. Retrospective memory and workflow changes remain proposals until separately applied.
@@ -90,3 +116,10 @@ prime-agent package remove --local /absolute/path/to/packages/prime-persona-team
 ```
 
 Core support is inert when `template` is omitted and when no extension registers templates. Existing ordinary RLM calls retain their previous behavior.
+
+To roll back an enforcement release, stop admitting new persona children,
+allow or cancel existing children, remove this package, and restart the daemon.
+Do not downgrade the host while enforced child sessions are resumable: their
+`prime.skill-enforcement-contract/v1` and result entries intentionally fail
+closed on an incompatible host. Upgrade the host again or archive those child
+sessions before downgrading. The package schemas remain v1 for this release.

@@ -21,6 +21,7 @@
   "outputContract": "prime/artifact/qa-lead-result/v1",
   "contextCapabilities": {
     "preferred": [
+      "content.search",
       "code.structure",
       "code.search",
       "output.materialize"

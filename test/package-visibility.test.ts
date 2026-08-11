@@ -49,9 +49,19 @@ describe("Prime Persona Teams standalone package", () => {
 		);
 	});
 
+	it("fails closed when the host cannot enforce template methods", () => {
+		const legacyApi = {
+			registerAgentTemplate() {
+				throw new Error("must not register on a legacy host");
+			},
+		} as unknown as Parameters<typeof personaTeams>[0];
+		expect(() => personaTeams(legacyApi)).toThrow(/agentTemplateSkillEnforcementV1/);
+	});
+
 	it("registers ten exact persona templates whose selected methods exist", () => {
 		const templates: Array<Record<string, unknown>> = [];
 		const api = {
+			getHostCapabilities: () => ({ agentTemplateSkillEnforcementV1: true as const }),
 			registerAgentTemplate(template: Record<string, unknown>) {
 				templates.push(template);
 			},
@@ -66,11 +76,52 @@ describe("Prime Persona Teams standalone package", () => {
 			expect(template.id).toMatch(/^prime\/persona-team\/[a-z0-9-]+$/);
 			expect(String(template.promptAppend).length).toBeLessThanOrEqual(6_000);
 			const skills = template.skills as { include: string[]; exposeSelected: boolean };
+			const roleId = String(template.id).split("/").at(-1);
+			const role = JSON.parse(
+				readFileSync(join(packageRoot, "organization/roles", `${roleId}.json`), "utf8"),
+			) as { defaultMethods: string[] };
+			const enforcement = template.skillEnforcement as Record<string, unknown>;
+			expect(enforcement).toEqual({
+				schema: "prime.skill-enforcement/v1",
+				mode: "required",
+				requireActivation: true,
+				requireDisposition: true,
+				allowedDispositions: ["applied", "not_applicable"],
+				maxRepairTurns: 2,
+			});
+			expect(skills.exposeSelected).toBe(true);
 			expect(skills.include.length).toBeGreaterThan(0);
 			expect(skills.include.every((name) => methods.has(name))).toBe(true);
+			const permittedMethods = [...String(template.promptAppend).matchAll(/^- `(persona-team-[a-z0-9-]+)`$/gm)].map(
+				(match) => match[1],
+			);
+			expect(role.defaultMethods).toEqual(skills.include);
+			expect(permittedMethods).toEqual(skills.include);
+			// The v1 policy enforces the complete selected scope; the host resolves these names into the contract methods.
+			const enforcedMethods = skills.include;
+			expect(enforcedMethods).toEqual(role.defaultMethods);
+			expect(String(template.promptAppend)).toContain(
+				"activate every scoped method listed below through the host-provided method activation API",
+			);
+			expect(String(template.promptAppend)).toContain("Record exactly one disposition for each method");
+			expect(String(template.promptAppend)).toContain(
+				"Do not claim completion until host validation accepts every activation and disposition",
+			);
 			expect(String(template.promptAppend).toLowerCase()).not.toContain("paperclip");
 			expect(String(template.promptAppend).toLowerCase()).not.toContain("gstack");
 		}
+	});
+
+	it("requires host skill-enforcement attestations in typed workflow evidence", () => {
+		const workflow = JSON.parse(
+			readFileSync(join(packageRoot, "organization/workflows/product-delivery.json"), "utf8"),
+		) as { roleEvidence?: Record<string, unknown> };
+		expect(workflow.roleEvidence).toEqual({
+			schema: "prime.persona-role-evidence/v1",
+			enforcementResultSchema: "prime.skill-enforcement-result/v1",
+			acceptedStatus: "passed",
+			authority: "host",
+		});
 	});
 
 	it("declares Bun and references only package-local resources", () => {

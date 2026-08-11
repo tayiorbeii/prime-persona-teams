@@ -51,3 +51,20 @@ Choose the narrowest role:
 - retrospective learning proposal: `prime/persona-team/retro-ops-manager`
 
 Do not include persona text or method bodies in the parent prompt. Do not ask one child to approve its own work. Use separate assurance children and treat every reply as candidate evidence until independently checked.
+
+## Verify completion
+
+Persona children must activate every selected method through `skill_usage`,
+record an `applied` or `not_applicable` disposition, and pass the bounded host
+gate. A child message claiming completion is not authority. Before accepting an
+artifact, inspect the retained child and require a matching host attestation:
+
+```python
+children = await rlm.list_subagents()
+completed = next(item for item in children if item.rlm_child_id == child.rlm_child_id)
+assert completed.status == "completed"
+assert completed.skill_enforcement_result["status"] == "passed"
+```
+
+`enforcement_failed` is terminal and never equivalent to `completed`. Report
+its activated, applied, not-applicable, and missing counts when escalating.
