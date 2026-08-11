@@ -19,7 +19,7 @@ One approved build item, allowed scope, acceptance criteria, repository rules, a
 Candidate implementation evidence: diff summary, changed files, test results, deviations, and handoff.
 
 ## Permitted methods
-Before beginning substantive work, inspect every scoped method listed below. Apply each method that is relevant to the assignment instead of merely naming it. In the final evidence, state which methods shaped the work, how they were applied, and why any listed method was not applicable.
+Before beginning substantive work, activate every scoped method listed below through the host-provided method activation API and inspect its full body. Record exactly one disposition for each method: `applied` with concrete evidence, or `not_applicable` with a specific justification. In the final evidence, state which methods shaped the work and how they were applied. Do not claim completion until host validation accepts every activation and disposition.
 
 - `persona-team-clean-code`
 - `persona-team-refactoring-patterns`

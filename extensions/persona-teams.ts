@@ -146,6 +146,16 @@ function rolePrompt(roleId: string): string {
 }
 
 export default function personaTeams(pi: ExtensionAPI): void {
+  const capabilities = (
+    pi as ExtensionAPI & {
+      getHostCapabilities?: () => { agentTemplateSkillEnforcementV1?: boolean };
+    }
+  ).getHostCapabilities?.();
+  if (capabilities?.agentTemplateSkillEnforcementV1 !== true) {
+    throw new Error(
+      "prime-persona-teams requires a host with agentTemplateSkillEnforcementV1; refusing to register unenforced personas",
+    );
+  }
   for (const role of roles) {
     pi.registerAgentTemplate({
       schema: "prime.agent-template/v1",
@@ -157,6 +167,14 @@ export default function personaTeams(pi: ExtensionAPI): void {
       activeToolNames: ["ipython"],
       allowedToolNames: ["ipython"],
       skills: { include: [...role.skills], exposeSelected: true },
+      skillEnforcement: {
+        schema: "prime.skill-enforcement/v1",
+        mode: "required",
+        requireActivation: true,
+        requireDisposition: true,
+        allowedDispositions: ["applied", "not_applicable"],
+        maxRepairTurns: 2,
+      },
       metadata: {
         organization: "prime-persona-team",
         function: `prime/function/${role.functionId}`,

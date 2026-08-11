@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Added required deterministic method activation, disposition, bounded repair, and host attestation for all ten persona templates.
+- Added fail-closed host capability negotiation, doctor validation, inspection counts, and documented rollback for enforced child sessions.
+
 - Changed standalone JavaScript dependency management and scripts from npm to Bun.
 - Replaced monorepo-internal package tests with standalone structural and extension-registration coverage.
 - Added the optional Prime Persona Teams package with one diagnostic control skill, ten isolated role templates, and 42 child-scoped methods.

@@ -215,6 +215,15 @@ def doctor(
                         )
                     ):
                         references_valid = False
+                elif key == "workflows":
+                    role_evidence = reference_data.get("roleEvidence")
+                    if not isinstance(role_evidence, dict) or role_evidence != {
+                        "schema": "prime.persona-role-evidence/v1",
+                        "enforcementResultSchema": "prime.skill-enforcement-result/v1",
+                        "acceptedStatus": "passed",
+                        "authority": "host",
+                    }:
+                        references_valid = False
         if valid_schema and valid_id and all(counts.values()) and references_valid:
             checks["organization-manifest"] = _check(
                 "organization-manifest", "pass", "organization schema and references are valid"
@@ -281,6 +290,17 @@ def doctor(
         "agent templates are registered" if "registerAgentTemplate" in extension_text else "template API not installed yet",
     )
     bundle_errors: list[str] = []
+    enforcement_markers = (
+        "agentTemplateSkillEnforcementV1",
+        'schema: "prime.skill-enforcement/v1"',
+        'mode: "required"',
+        "requireActivation: true",
+        "requireDisposition: true",
+        'allowedDispositions: ["applied", "not_applicable"]',
+        "maxRepairTurns: 2",
+    )
+    if not all(marker in extension_text for marker in enforcement_markers):
+        bundle_errors.append("persona templates are missing or misalign the required skill enforcement policy")
     role_references = organization_data.get("roles", []) if isinstance(organization_data, dict) else []
     for role_reference in role_references if isinstance(role_references, list) else []:
         if not isinstance(role_reference, str):
@@ -303,8 +323,12 @@ def doctor(
         prompt_methods = re.findall(r"^- `(persona-team-[a-z0-9-]+)`$", persona_text, re.MULTILINE)
         if prompt_methods != methods:
             bundle_errors.append(f"{role_id}: persona methods do not match defaultMethods")
-        if "inspect every scoped method listed below" not in persona_text or "state which methods shaped the work" not in persona_text:
-            bundle_errors.append(f"{role_id}: persona does not require method application evidence")
+        if (
+            "activate every scoped method listed below through the host-provided method activation API" not in persona_text
+            or "Record exactly one disposition for each method" not in persona_text
+            or "Do not claim completion until host validation accepts every activation and disposition" not in persona_text
+        ):
+            bundle_errors.append(f"{role_id}: persona does not require activation and disposition evidence")
         role_match = re.search(
             rf'id:\s*"{re.escape(role_id)}"[\s\S]*?skills:\s*\[([^]]*)\]',
             extension_text,
@@ -315,13 +339,14 @@ def doctor(
     scoped_ready = (
         "skills:" in extension_text
         and "exposeSelected: true" in extension_text
+        and "skillEnforcement:" in extension_text
         and bool(role_references)
         and not bundle_errors
     )
     checks["scoped-resources-api"] = _check(
         "scoped-resources-api",
         "pass" if scoped_ready else "fail",
-        "template skill scopes, persona method lists, and active-use instructions are aligned"
+        "template skill scopes, required enforcement, persona method lists, and activation instructions are aligned"
         if scoped_ready
         else (bundle_errors[0] if bundle_errors else "scoped resources are incomplete"),
     )
