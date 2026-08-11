@@ -18,6 +18,7 @@
   "outputContract": "prime/artifact/implementation-engineer-result/v1",
   "contextCapabilities": {
     "preferred": [
+      "content.search",
       "code.structure",
       "code.search",
       "output.materialize"

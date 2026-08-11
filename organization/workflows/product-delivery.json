@@ -81,5 +81,11 @@
       ]
     }
   ],
-  "note": "Declarative contract only. This package does not run lifecycle transitions or external services."
+  "roleEvidence": {
+    "schema": "prime.persona-role-evidence/v1",
+    "enforcementResultSchema": "prime.skill-enforcement-result/v1",
+    "acceptedStatus": "passed",
+    "authority": "host"
+  },
+  "note": "Declarative contract only. Role transitions require matching host enforcement attestations; this package does not run lifecycle transitions or external services."
 }

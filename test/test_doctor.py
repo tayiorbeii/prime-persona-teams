@@ -78,3 +78,32 @@ def test_doctor_rejects_tampered_persona_prompt(tmp_path: Path) -> None:
     check = next(item for item in report["checks"] if item["id"] == "corpus-inventory")
     assert check["status"] == "fail"
     assert "persona hash mismatch" in check["message"]
+
+
+def test_doctor_rejects_missing_template_enforcement(tmp_path: Path) -> None:
+    source_root = Path(__file__).resolve().parents[1]
+    package_root = tmp_path / "package"
+    shutil.copytree(source_root, package_root, ignore=shutil.ignore_patterns(".venv", "node_modules", "__pycache__"))
+    extension = package_root / "extensions" / "persona-teams.ts"
+    extension.write_text(extension.read_text().replace('mode: "required"', 'mode: "optional"'))
+
+    report = doctor(package_root=package_root, project_root=tmp_path)
+
+    assert report["ready"] is False
+    check = next(item for item in report["checks"] if item["id"] == "scoped-resources-api")
+    assert check["status"] == "fail"
+    assert "missing or misalign" in check["message"]
+
+
+def test_doctor_rejects_missing_workflow_attestation_contract(tmp_path: Path) -> None:
+    source_root = Path(__file__).resolve().parents[1]
+    package_root = tmp_path / "package"
+    shutil.copytree(source_root, package_root, ignore=shutil.ignore_patterns(".venv", "node_modules", "__pycache__"))
+    workflow = package_root / "organization" / "workflows" / "product-delivery.json"
+    workflow.write_text(workflow.read_text().replace('"acceptedStatus": "passed"', '"acceptedStatus": "claimed"'))
+
+    report = doctor(package_root=package_root, project_root=tmp_path)
+
+    assert report["ready"] is False
+    check = next(item for item in report["checks"] if item["id"] == "organization-manifest")
+    assert check["status"] == "fail"
